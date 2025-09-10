@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Exam Portal — Full (50 MCQs)</title>
+<style>
+    :root { --bg:#f7f7fb; --card:#fff; --text:#111; --muted:#666; --accent:#111; }
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial,sans-serif}
+    .container{max-width:1000px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;background:var(--card);border-bottom:1px solid #e5e7eb;z-index:5}
+    header .inner{display:flex;justify-content:space-between;align-items:center;padding:12px 24px;max-width:1000px;margin:0 auto}
+    h1{font-size:18px;margin:0}
+    .card{background:var(--card);border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.03)}
+    .p-16{padding:16px}.p-24{padding:24px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}
+    input,button,textarea,select{font:inherit}
+    input[type=text],input[type=password]{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:10px;outline:none}
+    .btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;border:1px solid #111;background:#111;color:#fff;cursor:pointer}
+    .btn.secondary{background:#fff;color:#111;border-color:#d1d5db}
+    .btn.block{width:100%}
+    .muted{color:var(--muted);font-size:14px}
+    .grid{display:grid;gap:16px}
+    .row{display:flex;gap:12px;align-items:center}
+    .opt{display:block;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;white-space:pre-wrap}
+    .opt.selected{border-color:#111}
+    .progress{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#555}
+    .timer{font-variant-numeric:tabular-nums}
+    table{border-collapse:collapse;width:100%} th,td{padding:10px 12px;border-top:1px solid #eee;text-align:left;font-size:14px}
+    thead th{background:#f8fafc;border-top:none}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;border:1px solid #e5e7eb}
+    .badge.danger{color:#b91c1c;border-color:#fecaca;background:#fff5f5}
+    .center{text-align:center}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+    .key .opt.correct{font-weight:700}
+    #passage{white-space:pre-wrap}
+  </style>
+</head>
+<body>
+<header>
+<div class="inner">
+<h1>Exam Portal</h1>
+<div class="muted">Student: Register No / SIN | Admin: admin / admin@143</div>
+</div>
+</header>
+<main class="container" id="app"></main>
+<script>
+  const ADMIN = { username: "admin", password: "admin@143" };
+  const USERS = [
+    {"reg": "732724121056", "sin": "E24BM063", "name": "Swathi G"},
+    {"reg": "732724106055", "sin": "E24EC075", "name": "VINOTHINI M"},
+    {"reg": "732724106054", "sin": "E24EC085", "name": "VASANTHAPRIYA S"},
+    {"reg": "test1", "sin": "test1@123", "name": "VASANTH"},
+  ];
+  const SETS = [
+  {
+    id: `SET I`,
+    passage: `they long as Over the last few days, Delhi residents have been protesting against the government ‟s approval for felling over 14,000 trees in south Delhi. Faced with severe criticism, the National Buildings Construction Corporation, tasked with redeveloping half a dozen south Delhi colonies, on Monday assured the Delhi High Court that no trees would b e cut for the project till July 4, which is temporary relief. Many of the trees proposed to be felled are mature, local, fruit -bearing ones that provide clean air, shade and water recharge to humans and are homes to many birds. These areas of Delhi have se rved as the “lungs” of the city. However, the project reports overlook these qualities. Large constructions have been difficult to manage in India. The sector has systematically lobbied to be excluded from the environmental norms of the country and has be en successful in carving out special privileges for itself in the environment clearance process. From 2006, most construction projects have been approved based on an application form instead of detailed assessment reports. In 2014, schools, colleges and ho stels for educational institutions were exempted from taking environment clearances as followed specific sustainability parameters. In 2016, projects with areas of less than 20,000 sq m were permitted to proceed as long as they submitted a sel f- declaration ensuring adherence to environmental norms. As a result of these privileges, construction projects contribute significantly to urban air and noise pollution and high water consumption in cities. Compensatory afforestation taken up in lieu of t rees felled by projects is a failure due to poor survival rates of saplings and no monitoring. Yet all regulatory bodies for Urban treat Development has stated that this public campaign is “misinformed”. B ut that is far from the truth. In a literate, urban society that has high access to the Internet, the lack of official information on urban development and its impacts can only be understood as an indirect form of public silencing. There are no public hear ings held for urban construction projects, and governments assume that citizens have nothing to say about them. Since Delhi is ruled by so many agencies, you can run from pillar to post and still not have a clue about who is in charge of what. The resident s are now appealing to the government to embrace inclusive ways of redesigning the city. The governments could join hands by committing to review these projects.`,
+    questions: [
+      {
+        id: 1,
+        q: `Which of the following, if true, would strengthen the claim that compensa tory afforestation has been a failure? I. Saplings planted have a poor survival rate. II. There is inadequate monitoring of the afforestation done. III. The funds provided are adequate to cover the areas as well as look large constructions with kid gloves. The Minister after them.`,
+        options: { "A": `Only III`, "B": `Only I a nd III`, "C": `Only I and II`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "C"
+      },
+      {
+        id: 2,
+        q: `Which of the following statements, if true, strengthen the claim that the large construction sector has managed to get itself special privileges when it comes to environmental norms of t he country? I. The projects were designed by the Union Ministry of Housing and Urban Affairs and approved by the Union Cabinet in 2017. II. The projects have been declared “smart” and “green” despite their ecological impacts such as high water usage and tree loss. III. About 5 projects have been given environment clearances after they were cleared by the National Green Tribunal.`,
+        options: { "A": `Only I`, "B": `Only II`, "C": `Only I and III`, "D": `Only II and III`, "E": `None of the above` },
+        ans: "B"
+      },
+      {
+        id: 3,
+        q: `What is meant by the phrase - „indirect form of public silencing‟? Lack of open access to the internet. I. Lack of official information on development related issues. II. III. Actively misinforming the public with blatant lies and false reports.`,
+        options: { "A": `Only I`, "B": `Only I and III`, "C": `Only II`, "D": `Only II and III`, "E": `None of the above` },
+        ans: "C"
+      },
+      {
+        id: 4,
+        q: `What qualities are being discussed in the line - „However, the project reports overlook these qualities‟?`,
+        options: { "A": `The enthusiasm of people to save their environment.`, "B": `The laidback approach of the Judiciary.`, "C": `The destruction and noise pollution accompanying the projects.`, "D": `The importance of trees in the environment and for people.`, "E": `None of the above` },
+        ans: "D"
+      },
+      {
+        id: 5,
+        q: `Which of the following is/are true as per the passage? I. The project mentioned has been postponed indefinitely after pub lic protests. From 2006, most construction projects have been approved based on an application form instead of detailed assessment reports. III. Multiple agencies in charge can create a lot of confusion. II.`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only III`, "D": `On ly II and III`, "E": `All of the above` },
+        ans: "D"
+      },
+    ]
+  },
+  {
+    id: `SET II`,
+    passage: `Paragraph 1: Between September 2017 and April 2018, as per a CSO report, the economy added 4.1 million new jobs in the formal sector. The CSO release defines jobs as ones that provide at least one government fin anced (or mandated) social security benefit such as Employees‟ Provident Fund (EPF), National Pension Scheme, or Employees‟ State Insurance Scheme. NITI Aayog and official economists have also put out similar estimates since early this year, inviting wides pread skepticism among knowledgeable people. Paragraph 2: How reliable or credible are the official estimates? Very little and for two reasons: the estimates are based on administrative records of implementing the social security schemes, whose completene ss, consistency and accuracy are unknown; and since a formal sector worker, in principle, can legitimately access more than one social security scheme, double counting is a distinct possibility. The release does not explain how the problem is addressed in the database. Therefore, rightly, experts have demanded the release of the administrative data for independent verification. Paragraph 3: Moreover, the official data suffer from a conceptual problem. The social schemes mentioned above are applicable to es tablishments above a certain size (of employment), and to certain kinds of enterprises. For instance, in the factory sector, those employing 20 or more workers are mandated to provide EPF to all the workers. So, if in a factory, employment goes up from 19 to 20 workers, it comes under the purview of the EPF, to be provided to all the 20 workers. Thus, the EPF enrolment increases by 20 workers, but the additional job created is just for one worker. Herein lies the fault. Paragraph 4: The formal sector stand s at the apex of India‟s labour market pyramid, agriculture being at the bottom, employing 50% of the workforce. The remaining workers are in the non -farm informal sector, spread across rural and urban areas. In fact, it is this sector that has grown in re cent decades at the expense of the other two sectors mentioned above. Moreover, nearly half of the informal labour workers are self -employed in household (or own account) enterprises, often engaging unpaid family labour. Varying degrees of under -employment or disguised unemployment are the defining feature of informal labour markets. Paragraph 5: Since 1972 -73, the five -yearly Employment -Unemployment Surveys (EUS) conducted by the National Sample Survey (NSS) have been the mainstay for analysing labour mar ket trends. Though infrequent, the database has served a valuable purpose of capturing the complexities of the labour market; access to household -level data lately has spawned rich and granular analyses of the informal economy. As the last round of the EUS was in held in 2011 -12, there is no reliable way of updating employment trends. The EUS has been replaced with an annual Period Labour Force Survey, and a time use survey. However, it will be a while before these data series come up with stable and credib le estimates. The Labour Bureau under the Ministry of Labour and Employment has been carrying out household surveys somewhat similar to the EUS since 2010 -11. They show a decline in worker - population ratio between 2013 -14 and 2015 -16, suggesting a deterior ating employment situation recently.`,
+    questions: [
+      {
+        id: 6,
+        q: `Which of the following is/are synonyms of skepticism? I. II. Belief III. Distrust IV. Conviction`,
+        options: { "A": `Only II Cynicism`, "B": `Only II and IV`, "C": `Only I and III`, "D": `Only I, II and III`, "E": `Only I, III and IV` },
+        ans: "C"
+      },
+      {
+        id: 7,
+        q: `Which of the following is/are antonyms of spawned ? Destroyed I. II. Engender III. Procreated Sired IV.`,
+        options: { "A": `Only I`, "B": `Only IV`, "C": `Only II and IV`, "D": `Only I, III and IV`, "E": `Only II, III and IV` },
+        ans: "A"
+      },
+      {
+        id: 8,
+        q: `As per paragraph 1, which of the following could weaken the importance of having added 4.1 million jobs in the economy as per the CSO report? I. The report is silent about the majority of the workforce engaged in the informal sector. II. The formal sector accounts for just about 12 -15% of India‟s workforce. III. The estimate s supplement the data on organised sector employment reported regularly by the Ministry of Labour and Employment.`,
+        options: { "A": `Only I`, "B": `Only II`, "C": `Only I and II`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "A"
+      },
+      {
+        id: 9,
+        q: `As per paragraph 1, which of the following could weaken the importance of having added 4.1 million jobs in the economy as per the CSO report? I. The report is silent about the majority of the workforce engaged in the informal sector. II. The formal sector accounts for just about 12 -15% of India‟s workforce. III. The estimates supplement the data on organised sector employment reported regularly by the Ministry of Labour and Employment.`,
+        options: { "A": `Only III`, "B": `Only I and II`, "C": `Only II and III`, "D": `Only I and III`, "E": `None of the above` },
+        ans: "B"
+      },
+      {
+        id: 10,
+        q: `Which of the following is a su itable gist of paragraph 3?`,
+        options: { "A": `The social security databases are lists of workers enrolled in the schemes, as an entitlement or as voluntary subscribers and not employment registers.`, "B": `The social security databases lists out workers and accurately informs the actual level of employment in the firm.`, "C": `The employees have the option to get themselves enrolled in social security schemes on reaching a particular number as specified by the Central and State laws.`, "D": `The official data is matched with the registe r for social schemes to avoid any discrepancies in the calculation of the employment figures.`, "E": `None of the above` },
+        ans: "A"
+      },
+      {
+        id: 11,
+        q: `As per paragraph 4, which of the following is/are some features of the non -farm informal labour markets? I. It has grown the most in re cent decades. II. Almost all of the workers are self employed or engaged in unpaid labour. III. This segment suffers from disguised employment.`,
+        options: { "A": `Only II`, "B": `Only III`, "C": `Only I and II`, "D": `Only I and III`, "E": `All of the above` },
+        ans: "D"
+      },
+      {
+        id: 12,
+        q: `What could be a/some pos sible reason/s for so few jobs to be created, given that the growth rate is more than 7%? I. There is no proper record of job creation in the informal economy, which forms the bulk of employment, and hence no way of accurately knowing how many jobs have be en created. II. The growth has mostly been in areas which are capital intensive and not labour intensive. III. There is a possibility that the GDP figures are overestimated on account of some changes in the new National Accounts Statistics (NAS) series and the economic growth is overstated.`,
+        options: { "A": `Only II`, "B": `Only III`, "C": `Only I and II`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "E"
+      },
+      {
+        id: 13,
+        q: `Which of the following is/are true as per paragraph 5? I. The Labour Bureau under the Ministry of Labour and Employment carryies ou t household surveys similar to the annual Period Labour Force Survey. II. The results of the Household Surveys point to a worsening employment situation. III. The Unemployment Surveys (EUS) conducted by the National Sample Survey (NSS) were biennial in nature.`,
+        options: { "A": `Only I`, "B": `Only II`, "C": `Only I and III`, "D": `Only II and III`, "E": `None of the above` },
+        ans: "B"
+      },
+    ]
+  },
+  {
+    id: `SET III`,
+    passage: `In a recent discussion paper, NITI Aayog has chalked out an ambitious strategy for India to become an artificial intelligence (AI) powerhouse. AI is the use of computers to make decisions that are normally made by humans. Many forms of AI surround Indians already, including chatbots on retail websites and programs that flag fraudulent bank activity. But NITI Aayog envisions AI solutions for India on a scale n ot seen anywhere in the world today, especially in five key sectors — agriculture, healthcare, education, smart cities and infrastructure, and transport. In agriculture, for example, machines will provide information to farmers on the quality of soil, when to sow, where to spray herbicide, and when to expect pest infestations. It‟s an idea with great potential: India has 30 million farmers If computers help with smartphones, but poor extension services. agricultural universities advise farmers on best pract ices, India could see a farming revolution. However, there are formidable obstacles. AI start -ups already offer some solutions, but the challenge lies in scaling these to cover the entire value chain, as NITI Aayog envisions. The first problem is data. Machine learning, the set of technologies used to create AI, is a data -guzzling monster. It takes reams of historical data as input, identifies the relationships among data elements, and makes predictions. More sophisticated forms of machine learning, like “deep learning”, attempt to mimic the human brain. And even though they promise greater accuracy, they also need more data than what is required by traditional machine learning. Unfortunately, India has sparse data in sectors like agriculture, and this is already hampering AI -based businesses today. In fact, the lack of data means that deep learning doesn‟t work for all companies in India. One example is Climate -Connect, a Delhi -based firm, which uses AI to predict the amount of power a solar plant will generate every 15 minutes. This is critical because solar electricity generation can change dramatically every hour depending on weather conditions and the position of the sun. When this happens, the plant must communicate expected changes to power distribu tors, which will then switch to alternative sources. With India planning to install 100 GW of solar power by 2022, such AI will play a central role in power planning. But to generate such data, Climate -Connect needs historical inputs like the time of sunr ise and sunset, and cloud cover where the plant is located. Unfortunately, since most Indian solar plants are recent, data are available only for a couple of years, whereas deep learning needs data over many years to predict generation. Today, the firm uses traditional machine learning technologies such as regression analysis that work with less data. These methods have an accuracy of around 95%. While deep learning can boost accuracy for operations such as Climate - Connect, it hasn‟t worked very well in the Indian scenario, says Nitin Tanwar, cofounder of the firm. Another problem for AI firms today is finding the right people. NITI Aayog‟s report has bleak news: only about 50 Indian scientists carry out “serious research” and they are concentrated in elit e institutions such as the Indian Institutes of Technology and the Indian Institutes of Science. Meanwhile, only about 4% of AI professionals have worked in emerging technologies like deep learning. A survey of LinkedIn found 386 out of the 22,000 people w ith PhDs in AI across the world to be Indians. How does this skill gap impact companies? To some extent, open libraries of machine learning code, which can be customised to solve Indian problems, help. This means that companies need not write code from scratch, and even computer science graduates can carry out the customisation.`,
+    questions: [
+      {
+        id: 14,
+        q: `Which of the following is/are synonym/s of the word bleak? I. Depressing II. Dismal III. Congenial IV. Stark`,
+        options: { "A": `Only III`, "B": `Only I and III`, "C": `Only I, II and IV`, "D": `Only II, III and IV`, "E": `Only I, II and III` },
+        ans: "C"
+      },
+      {
+        id: 15,
+        q: `Which of the following is/are antonym/s of the word sparse? I. Scant II. Few III. Sporadic IV. Abundant`,
+        options: { "A": `Only II`, "B": `Only IV`, "C": `Only I, II and IV`, "D": `Only I, II and III`, "E": `Only II, III and IV` },
+        ans: "B"
+      },
+      {
+        id: 16,
+        q: `What can be some steps that can be taken by India to improve its AI capabilities? I. The government must collect and digitize data it has access to due to running numerous schemes. II. Set up institutes to churn out more skilled people in this field. III. There should be adequate funding and also fixed deadlines to gauge performance.`,
+        options: { "A": `Only I`, "B": `Only III`, "C": `Only I and II`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "E"
+      },
+      {
+        id: 17,
+        q: `Which of the following weakens the argument for using more of AI powered tools in the future in India? I. The AI sector uses a tremendous amount of electricity so as to process huge amounts of data which is not sustainable. It is tough to collect, validate, standardize, correlate, archive and distribute AI -relevant data and make it accessible to organiz ations, people and systems. Although AI will create more jobs than it would destroy. II. III.`,
+        options: { "A": `Only I`, "B": `Only II`, "C": `Only I and II`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "A"
+      },
+      {
+        id: 18,
+        q: `Which of the following statements weakens the argument about using „Open Libra ries‟ of machine learning code?`,
+        options: { "A": `They contain material that can be used to solve issues.`, "B": `Using such libraries is not a difficult job and does not need a higher level of understanding of coding.`, "C": `It is possible to do a respectable amount of machine l earning without mathematics.`, "D": `These are not helpful in cases where there is neither a fixed algorithm nor a standard procedure.`, "E": `None of the above` },
+        ans: "D"
+      },
+      {
+        id: 19,
+        q: `As per the passage, which of the following could be a/some reason/s for AI to be full of „formidable obstacles‟? I. The need for a huge amount of data to make predictions. II. The entire chain of operation faces bottlenecks pertaining to funding III. A scarcity of adequately qualified people in India.`,
+        options: { "A": `Only II`, "B": `Only I and III`, "C": `Only II and III`, "D": `Only III`, "E": `All of the above` },
+        ans: "B"
+      },
+      {
+        id: 20,
+        q: `As per your understanding of the passage, which of the following can be said to be example/s of AI usage in Industries? I. Data processing of students based on some parameters to find predictive patterns as to who would quit. II. A Bank teller using computer to help solve customer queries with respect to their respective accounts. III. Use of unmanned tanks, vessels, aerial vehicles and drones in the armed forces.`,
+        options: { "A": `Only I`, "B": `Only II`, "C": `Only I and III`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "C"
+      },
+    ]
+  },
+  {
+    id: `SET IV`,
+    passage: `Business news does not repeat itself but it sometimes rhymes. In 2007 Walmart, America‟s biggest grocer, crowed that it would crack the coveted Indian market by being the first global retailer to set up shop there, pippi ng envious rivals in the process. On May 9th it announced much the same thing: its time in India has come, this time by virtue of paying $16bn for a majority stake in Flipkart, India‟s largest ecommerce outfit, which had also been coveted by its vast onlin e rival, Amazon. The sense of déjà vu owes to the fact that its original foray proved a disappointment. Walmart‟s hopes of somehow circumventing rules to protect local shopkeepers, which have long prevented most foreign retailers from opening stores, have been repeatedly dashed. A decade on it has a meagre 21 wholesale stores in India, generating just 0.1% of its $500bn in global revenues and a small loss to boot. Somehow that has not dissuaded the beast of Bentonville from undertaking the biggest foreign a cquisition in Indian history. The Indian e - commerce market is as different from America‟s brick -and-mortar retail landscape as Walmart‟s Arkansas home is from Bangalore. Walmart probably has too many stores in its mature home market. Flipkart operates on line and in quasi -virgin commercial territory: 95% of Americans shop at Walmart at least once a year, but only 5 -10% of Indians have ever bought anything online. The deal is a departure in other ways, too. Walmart has already swooped on companies it thinks will help it grow its ecommerce presence. In 2016 it paid out $3bn for Jet.com , a putative rival to Amazon in America; it has also bagged Bonobos, a purveyor of tailored trousers. But Flipkart, which was founded in 2007 by two former Amazon employees, is in a different league in terms of price tag. Walmart will own around 77% of the company, which is valued at over $20bn in total. Even for Walmart, that is a lot of money: $20bn is roughly the cash it generates every year n et of capital expenditure, say, or 8% of its market capitalisation. Connoisseurs of the Indian tech scene have raised eyebrows at the price tag, given that Flipkart raised money at a valuation of under $12bn just a year ago. SoftBank, a Japanese telecoms a nd internet giant which became its biggest shareholder after investing $2.5bn just nine months ago, stands to walk away with $4bn. Walmart‟s new acquisition will not produce quick returns. Analysts reckon Flipkart loses money on each shipment. Margins are unlikely to improve soon given Amazon‟s incursion into the market (having committed $5bn to India, it probably ranks a close second to Flipkart, which is thought to account for just under half of India‟s online sales). Paytm Mall, a newish rival backed by Alibaba of China, is also ambitious.`,
+    questions: [
+      {
+        id: 21,
+        q: `How would Wamart‟s business in America be different from its Indian venture? I. The business is America is mostly brick and mortar while it is online in nature in India. II. Walmart owns about 88% of the market sh are in America but hardly any in the Indian market. III. The market is vastly under penetrated in India.`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only II and III`, "D": `Only I and III`, "E": `All of the above` },
+        ans: "D"
+      },
+      {
+        id: 22,
+        q: `Which of the following is/are true about Walmart‟s perfor mance in India before it bought stake in Flipkart? I. Its revenues from India form a very minuscule proportion of its total revenues. II. It has been successful in establishing a small number of retail and wholesale stores. III. Its brick and mortar busine ss model was running in losses from the past 3 years in India.`,
+        options: { "A": `Only I`, "B": `Only I and II`, "C": `Only II and III`, "D": `Only II`, "E": `None of the above` },
+        ans: "A"
+      },
+      {
+        id: 23,
+        q: `What does the line - „Business news does not repeat itself but it sometimes rhymes‟ refer to?`,
+        options: { "A": `It refers to Walmart beating rivals in the e -commerce space.`, "B": `It refers to Walmart entering India via e -commerce to avoid getting caught up in the huge number of regulations India has imposed on retailers.`, "C": `It refers to Walmart‟s entry in India via a majority sta ke buyout in Flipkart in 2018 after being unsuccessful in 2007.`, "D": `It refers to Walmart being the first global retailer to set up shop in India.`, "E": `None of the above` },
+        ans: "C"
+      },
+      {
+        id: 24,
+        q: `Which of the following is/are true as per the passage? I. Softbank is the largest shareholder of Flipkart. II. India‟s e -commerce market as a whole is worth about $15bn only. III. Indian regulations dictate that e -commerce sites must sell stuff mainly from third -parties rather than from their own inventory.`,
+        options: { "A": `Only II`, "B": `Only I`, "C": `Only I and III`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "B"
+      },
+      {
+        id: 25,
+        q: `As per your understanding of the passage, which of the following shows that the decision by Walmart to enter Indian e -commerce may not be as lucrative as it appears to be? I. Analysts reckon Flipkart loses money on each shipment and at one point it was thought to guzzle $2m a day subsidising shipping and using discounts to lure buyers. II. Venture capitalists in India complain about the lack of exits from dozens of investments in the Indian e -commerce industry. III. The entire sector was flat in 2016 and grew at perhaps only 10% last year.`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only I and III`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "E"
+      },
+    ]
+  },
+  {
+    id: `SET V`,
+    passage: `Paragraph 1: Financial markets don‟t much like uncertainty. Thanks to Italy‟s politicians, in recent days they have had plenty. By May 30th some calm had returned: it seemed possible that a pair of populist parties, the Five Star Movement and the Northern League , would form a government after all. Markets had been in turmoi l for two days, unsettled by a farcical back -and-forth between the populists and the country‟s president, who had rejected the parties‟ choice of a Eurosceptic economist as finance minister. The politicians may have done the markets a service, by shaking t hem out of complacency . Investors may have returned the favour, by shaking some sense into the politicians —at least for now. Paragraph 2: Italy is perennially slow -growing and groans under public debt of around $2.7trn, or132% of GDP. The drama reawakened dormant worries about those two problems —and the deeper fear that the euro zone‟s third -biggest member might be sneaking towards the exit. So the yield on Italian two - year bonds, negative as recently as May 15th, leapt to almost 1% on May 28th. It carried on climbing the next day, touching 2.73%, the highest since 2013, before retreating. Ten -year yields also rose, if less spectacularly. Yields on German Bunds, Europe‟s safest government bonds, declined. Paragraph 3: Share prices tumbled. Banks in Italy, holders of €600bn of government bonds, were hit hardest. UniCredit, the country‟s biggest, fell by 9.2% and Intesa Sanpaolo, the number two, lost 7.2% on May 28th and 29th. Other European banks‟ shares were also roughed up. The worries rippled across the A tlantic. The S&P 500 index slipped by 1.2% on May 29th, with banks again leading the way down. The yield on ten -year Treasury bonds fell from 2.93% to 2.77%, the biggest drop since the day after Britons voted for Brexit in June 2016. So far, this adds up to a nasty bout of the jitters rather than full - blown panic. Italy‟s two -year bond yield is far below the 7.6% it hit in November 2011, at the depths of the euro zone‟s previous crisis. The effect on the euro area‟s other problem members has been limited —even though yields in Greece, Portugal and Spain, where the prime minister faces a confidence vote on June 1st, reached their highest this year on May 29th. Paragraph 4: Foreigners are also unlikely to have suffered much direct harm from the fall in bond p rices (the corollary of rising yields). Nor has the run -up in yields yet threatened the sustainability of Italy‟s debt. On May 30th Italy sold a total of €5.6bn -worth of five -, seven - and ten -year bonds at yields of`,
+    questions: [
+      {
+        id: 26,
+        q: `Which of the following is/are synonyms of farcical? I. Skeptical II. Preposterous III. Ludicrous IV. Perplexed`,
+        options: { "A": `Only I`, "B": `Only II and III`, "C": `Only I, III and IV`, "D": `Only II, III and IV`, "E": `All of the above` },
+        ans: "B"
+      },
+      {
+        id: 27,
+        q: `Which of the following is/are antonyms of complacent? I. II. Slack III. Humble IV. Gloat`,
+        options: { "A": `Only IV`, "B": `Only III`, "C": `Only I, III and IV`, "D": `Only II and IV`, "E": `Only I, II and IV` },
+        ans: "B"
+      },
+      {
+        id: 28,
+        q: `Which of the following statements from paragraph 2 shows that investors were losing confidence in Italy? I. Its debt hit a level of $2.7 trn, many times above its GDP . II. Yield on Italian bonds rose in general. III. Yields on German Bonds fell.`,
+        options: { "A": `Only II`, "B": `Only III`, "C": `Only I and II`, "D": `Only II and III`, "E": `Only I and III` },
+        ans: "D"
+      },
+      {
+        id: 29,
+        q: `Which of the statements below strengthen the argument -„So far, this adds up to a nasty b out of the jitters rather than full -blown panic‟? I. The bond yields in Italy are still far below the levels reached during the 2011 Euro -zone crisis. II. The effect of the issue has not impacted other members very hard. III. The ratings given to many Italian Bank stocks by credit agencies has not changed at all.`,
+        options: { "A": `Only I`, "B": `Only III`, "C": `Only I and II`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "E"
+      },
+      {
+        id: 30,
+        q: `Which of the following could be a possible reason for the line - „Foreigners are also unlikely to have suffered much direct harm from the fall in bond prices‟? I. Italy‟s huge public -debt market gives it a decent weight in global bond indices. II. Foreign inves tors have cut their Italian holdings from €473bn to €250bn during the last year. III. Exposure of banks outside Italy has fallen by almost half since 2009, to €133bn.`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only II and III`, "D": `Only I and III`, "E": `All of the above` },
+        ans: "C"
+      },
+      {
+        id: 31,
+        q: `As per paragraph 4, which of the following does not adversely impact the sustainability of Italy‟s debt? I. The rate offered on the bonds has increased when compared to the past. II. The current rate offered on bonds is around the average rate of the existing debt. III. Most of the debt is short to mature in terms of maturity.`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only III`, "D": `Only II and III`, "E": `None of the above` },
+        ans: "A"
+      },
+      {
+        id: 32,
+        q: `Which of the following is/are true in context of the passage? I. Italy‟s Populists prefer the option of leaving the EU. II. Bond yields and bond prices are inversely related. III. Italy is not much bigger than Greece in terms of the size of its economy`,
+        options: { "A": `Only III`, "B": `Only I and II`, "C": `Only I and III`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "B"
+      },
+      {
+        id: 33,
+        q: `Which of the following is/are true with respect to the ECB‟s Quantitative Easing Program? I. The program is used to buy bonds from the markets. II. This is used for bringing down the borrowing costs of debt. III. It is used to uphold credit ratings ass igned to bonds.`,
+        options: { "A": `Only III`, "B": `Only I and III`, "C": `Only II and III`, "D": `Only I and II`, "E": `All of the above` },
+        ans: "D"
+      },
+    ]
+  },
+  {
+    id: `SET VI`,
+    passage: `Paragraph 1: The automotive industry is quietly but resolutely preparing for the electric vehicle (EV) revolution. No less than 22 original equipment manufacturers (OEM) for automobiles have registered themselves as EV manufacturers in the last three years and they plan to manufacture 77 EV variants. At the same time, we have seen a lot of debate about India‟s EV vision. The dominant belief is that India will need both internal combustion and EV technologies to survive and coexist. There are many reasons for this belief to have taken shape; but this piece aims to focus on the issue of batteries. Paragraph 2: Whether it is pure EVs or hybrids , the one thing common among them is the battery — what really makes the vehicles electric. The lithium -ion batteries, based on various chemistries of lithium, are widely considered to be a long -term constituent of all EVs. However, the EV vision often assum es that batteries will be available in plenty at unprecedented low price points, and this hypothesis in turn assumes that the basic constituents of lithium -ion cells will always be available in surplus. Often, the unappreciated risk to any growth story is the strain on resources that are critical for driving growth. A recent A T Kearney study, in fact, firmly establishes that the supply of core elements that make up the lithium -ion batteries, including lithium and cobalt, will increasingly become a cause of concern. While the global supply just does not seem sufficient for cobalt, the ability to mine and extract lithium could prove to be a bottleneck. Paragraph 3: Not surprisingly, the demand for, and prices of, cobalt have increased steadily since 2016, from less than $30,000 per metric ton (MT) to $60,000/MT. They are now breaching the $90,000/ MT mark. In addition, reports of electronic OEMs attempting to procure cobalt directly from miners indicate a looming supply shortage. Lithium, on the other hand, h as demonstrated a similar trend —while prices only doubled from around $4,000/MT to $8,000/MT between 2011 and 2016, they have shot up spectacularly to higher than $16,000/MT levels between 2016 and early 2018. These trends pose a formidable challenge to India as our country depends largely on global markets for supply of these metals. Given the limited availability, it becomes important to look at newer energy storage technologies that can find a use in mobility applications. This could mean non -cobalt -base d lithium chemistries or new storage technologies. Also, lithium batteries still have usable life left after reaching the end of mobility applications, which means they can potentially find a second life when they can be put to stationary applications. Paragraph 4: Planning for reuse of “end -of-life” batteries should, in fact, be a part of any electric mobility business case. Even after second use, batteries will finally come to the end of their useful life. What happens when the internal chemistry exhaus ts all its cycles? Battery recycling, especially for lithium batteries, is still at an early stage globally. Any economy that aspires to push automobile electrification, among other uses of batteries, will need to think about the economics of end -of-life batteries. In India, the traditional lead - acid battery business successfully created a parallel industry of battery breaking units and recycling. Operating these was relatively easier; but handling lithium and its chemistries is a different ball game altoge ther. Globally, however, there are some signs of progress in lithium recycling processes. Belgian recycling group Unicore today operates a dedicated recycling facility with a capacity of 7,000 tons per year —equivalent to 35,000 EV batteries. US market lead er Retriev, which operates three sites, and Tesla‟s Gigafactory, will have on -site recycling and refurbishment facilities. What we need now is to step back and think about creating the ecosystem of enabling businesses that focus on four key factors necessa ry for EV growth: raw material supply, reuse, recycling and resale.`,
+    questions: [
+      {
+        id: 34,
+        q: `Why is there a lot of debate about India‟s EV vision?`,
+        options: { "A": `A section of the society is against the adoption of EV technology.`, "B": `There are doubts about the claims of vehicular pollution leading to global climate change.`, "C": `India is not prepared to make a switch to EV technology at present and needs to employ both EV and the present technology together.`, "D": `The number of original equipment manufacturers in India are too less to adopt this technology sustainably.`, "E": `None of the above` },
+        ans: "C"
+      },
+      {
+        id: 35,
+        q: `Which of the following is/are synonyms of dominant? I. Authoritative II. Superior III. Alternative IV. Heritable`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only II, III and IV`, "D": `Only I, II and III`, "E": `All of the above` },
+        ans: "B"
+      },
+      {
+        id: 36,
+        q: `What is the major issue with respect to the use of lithium -ion batteries?`,
+        options: { "A": `The batteries would be available in plenty in the times to come and there would thus be a drop in prices due to increase in supply.`, "B": `The basic materials to build th e batteries would have to be mined from the Arctic.`, "C": `It may not be feasible to procure the batteries owing to Intellectual Property Rights related issues.`, "D": `The supply of the basic materials that make up the battery are expected to drop in the future, leading to an increase in prices.`, "E": `None of the above` },
+        ans: "D"
+      },
+      {
+        id: 37,
+        q: `As per paragraph 3, what are some ways the limited availability of these batteries can be managed?`,
+        options: { "A": `Scrap the plan for using EV vehicles in India.`, "B": `Look for other technologies that can be used as a substitute.`, "C": `Make a plan for sustainable disposal of used batteries.`, "D": `We should start mining for these metals`, "E": `None of the above` },
+        ans: "B"
+      },
+      {
+        id: 38,
+        q: `Which of the following is/are true as per paragraph 4? I. II. III. Recycling lithium batteries is still at an early stage globally.`,
+        options: { "A": `Only III`, "B": `Only I and II`, "C": `Only II and III`, "D": `Only I and III`, "E": `None of the above` },
+        ans: "A"
+      },
+    ]
+  },
+  {
+    id: `SET VII`,
+    passage: `judicial reform remains Paragraph 1: While there is general acceptance that the Indian judicial system suffers from case delay and the use of antiquated methods, the discourse on focussed on areas such as appointments and vacancies. It is time that o rganisational barriers and court processes that also contribute to case delay are studied. We focus on two areas that greatly affect court efficiency: case listing practices and court infrastructure. Paragraph 2: The need to scientifically determine how m any cases should be listed per day cannot be stressed enough. It is not uncommon to see over 100 matters listed before a judge in a day. When a judge is pressed for time, not only does the quality of adjudication suffer but it also means that several cases will inevitably go unheard. Matters listed towards the end (usually cases near the final stage of hearing) tend to be left over at disproportionate rates and often end up getting stuck in the system. Paragraph 3: The second issue is infrastructure: from inadequate support staff for judges to the dearth of basic courtroom facilities. Without research and secretarial support, judges are unable to perform their functions in a timely manner. For instance, in a private interview, a judge said that even though he managed to hear close to 70 cases in a day, it took two days for the stenographers to finish typing the orders. A 2016 report published by the Supreme Court showed that existing infrastructure could accommodate only 15,540 judicial officers against the all-India sanctioned strength of 20,558. The lack of infrastructure also raises serious concerns about access to justice. A recent Vidhi study on district courts in the National Capital Region found that even basic needs such as drinking water, usable wash rooms, seating and canteen facilities are often not available in court complexes. Solutions for such challenges will require a fundamental shift in how courts are administered. Paragraph 4: Courts must become more open to applying management principles to optimise case movement and judicial time. In this, external support agencies competent in strategic thinking should be allowed to work with judicial officers to understand and help the institution function better. This is already a widely -adopted practice in executive departments across the country. Courts have partially realised this need and created dedicated posts for court managers (MBA graduates) to help improve court operations. But more often than not, court managers are not utilised to their full potential, with their duties restricted to organising court events and running errands.`,
+    questions: [
+      {
+        id: 39,
+        q: `Which of the following is/are synonyms of dearth? I. II. III. IV. Scarcity`,
+        options: { "A": `Only IV Prompt Tardy Inefficient`, "B": `Only II and IV`, "C": `Only I, II and IV`, "D": `Only II , III and IV`, "E": `Only I, III and IV` },
+        ans: "A"
+      },
+      {
+        id: 40,
+        q: `Which of the following is/are antonyms of antiquated? I. Outdated II. Primitive III. Modern IV. Mossy`,
+        options: { "A": `Only II`, "B": `Only I and III`, "C": `Only III`, "D": `Only I, III and IV`, "E": `Only II, III and IV` },
+        ans: "C"
+      },
+      {
+        id: 41,
+        q: `Which of the follow ing is/are true as per the passage? I. The existing court sanctioned strength at all - India levels. It is not uncommon to see over 100 matters listed before a judge in a day. infrastructure is adequate the current for II. III. The Indian Judiciary needs to be modernized.`,
+        options: { "A": `Only III`, "B": `Only II and III`, "C": `Only I and II`, "D": `Only I and III`, "E": `None of the above` },
+        ans: "B"
+      },
+      {
+        id: 42,
+        q: `As per paragraph 1, which among the following are the focus areas of judicial reforms? I. Framework for filling vacancies II. Case Listing procedure III. Infrastructure of courts`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only I`, "D": `Only II and III`, "E": `Only I and III` },
+        ans: "C"
+      },
+      {
+        id: 43,
+        q: `What could be some possible consequences of the issues mentioned in paragraph 2? I. There is uncertainty about when the cases would com e up for hearing next and hampers the efficacy of lawyers in preparing for their cases in a better manner. II. There is a better chance of winning the case in case of frequent changes in the hearing dates. III. Frequent re -listing impacts the efficiency of the court administrative staff.`,
+        options: { "A": `Only II`, "B": `Only I and II`, "C": `Only II and III`, "D": `Only I and III`, "E": `All of the above` },
+        ans: "D"
+      },
+      {
+        id: 44,
+        q: `Which of the following is an example of the statement in paragraph 3 - „Without research and secretarial support, judges are unable to perform their functions in a timely manner.‟?`,
+        options: { "A": `A particular judge is able to hear only 40 cases per day and this leaves his support staff idle for almost one-third of the day.`, "B": `Even though a judge managed to hear close to 70 cases in a day, it too k two days for the stenographers to finish typing the orders.`, "C": `Most of the present support staff lacks the necessary qualifications and there are frequent mistakes in the orders typed out by the stenographers.`, "D": `Both A and B`, "E": `Both B and C` },
+        ans: "E"
+      },
+      {
+        id: 45,
+        q: `After reading paragraph 4, what could be some other solutions to the problems mentioned in the passage? I. Recording and analysing court -related data so as to prepare a database. II. Digitization of court records with file -tracking and knowledge management systems. III. Regular auditing of judicial infrastructure`,
+        options: { "A": `Only I`, "B": `Only III`, "C": `Only I and II`, "D": `Only II and III`, "E": `All of the above` },
+        ans: "E"
+      },
+    ]
+  },
+  {
+    id: `SET VIII`,
+    passage: `Insurance regulator IRDAI has allowed distribution of all micro -insurance products through point -of- sales (PoS), with an aim further increase insurance penetration in the country. The Insurance Regulatory and Development Authority of India (IRDAI) has created a special category of insurance policies called micro -insurance policies to promote insurance co verage among economically vulnerable sections of society. A micro - insurance policy is a general or life insurance policy with a sum assured of Rs 50,000 or less. Agreeing to the suggestions of insurance companies, IRDAI in a circular has done away with t he practice of pre -fixing the word „PoS‟ on life, general and health products sold through PoS. The regulator said it has received representations from insurance companies requesting to do away with the prefix „POS‟ in the product name. Insurers made rep resentations to change the norms that made it mandatory for every policy sold through the „Point of Sales Persons‟ to be separately identified and pre -fixed by the name „POS‟. IRDAI said the requirement was to identify the person involved in the sales proc ess. The IRDAI (Protection of Policyholder‟s Interest) Regulations, 2017, under the matters to be stated in life, general and health insurance policy, makes it mandatory to give the details of the person involved in the sales process. “By virtue of this the regulator said. The Authority, requirement, the need to have the prefix „PoS‟ becomes redundant as the insurance policy itself will carry the details of the person selling such a policy,” “hereby, discontinues requirements” of using the word „PoS‟ pref ixed before the PoS product name for life, general and health products. Similarly, IRDAI said it has been observed that advantages such as higher insurance penetration, lower prices, increased choice to customers, which would otherwise accrue to the poli cyholder by making micro -insurance products available through POS channel are being lost. “Therefore, the Authority after reviewing the position, hereby allows all Micro Insurance products of Life, General and Health insurance to be distributed through the POS also,” the circular said. On the manner of dealing with cases of health/personal accident (PA) policies where sum insured crosses the limit specified under the POS guidelines, IRDAI said the sponsoring entity is allowed to recognise such policies as being sourced by the POS and pay the fees to the POS.`,
+    questions: [
+      {
+        id: 46,
+        q: `Which among the following is /are correct regarding the Micro Insurance policies issued by insurance companies in India? I. Micro Insurance policies are meant to give coverage to people who belong to the underprivileged section of the society II. Micro Insurance policies are such that the sum assured in these III. policies is Rs 50000 or less than that. Micro Insurance policies are only issued by banks and insurance companies because others are not authorized by IRDAI to issue such policies`,
+        options: { "A": `Both I and II`, "B": `Only II`, "C": `Only III`, "D": `Both I and III`, "E": `All I, II and III` },
+        ans: "A"
+      },
+      {
+        id: 47,
+        q: `Which among the following correctly explains the reason of the new guidelines of the IRDAI regarding the withdrawal of the prefix POS in the names of the insurance policies sold by POS?`,
+        options: { "A": `IRDAI is not authorized to sell policies online since it is the regulating body of the insurance industry in the country but it also needs to keep a tab on the authorized intermediaries .`, "B": `IRDAI made it mandatory to add the prefix of the policy nature in any policy sold by the insurance companies in India.`, "C": `The IRDAI now possesses the information regarding the point of sales persons selling the insurance policies in India and it does not make any sense to identify such policies by name.`, "D": `The IRDAI has made it mandatory that all the policies issued by the micro insurance agents will be sold through point of sales persons only.`, "E": `None of the above` },
+        ans: "C"
+      },
+      {
+        id: 48,
+        q: `Which among the following is correct regarding the objective of IRDAI to allow the distribution of micro insurance policies through the POS delivery channel?`,
+        options: { "A": `POS channel is the most popular distribution network in the country and that is why most of the people are relying on this only.`, "B": `Banks and insurance companies are very much interested in ensuring that the micro insurance products sold in India are not the global ones.`, "C": `The IRDAI has understood that micro insurance policies are not popular as the normal policies and they should be done away with.`, "D": `The IRDAI is interested in extension of insurance coverage to more and more people in the country.`, "E": `Both C and D` },
+        ans: "D"
+      },
+      {
+        id: 49,
+        q: `Which among the following is/are correct as per the information given the passage? I. The POS channel can also be used to distribute policies of insurance beyond the permissible limit of coverage. II. The insurance companies are mainly responsible behind the decision of the IRDAI to remove the prefix „POS‟ from the names of the insurance products. III. The POS ch annel of distribution of insurance products will be used by IRDAI only and no insurance company will be able to use it`,
+        options: { "A": `Both II and III`, "B": `Both I and II`, "C": `Both I and III`, "D": `Only II`, "E": `All I, II and III` },
+        ans: "B"
+      },
+      {
+        id: 50,
+        q: `Which among the following is/are correct regarding the benefits that were not there before the decision of the IRDAI allowing the micro insurance products to be sold through the POS channel?`,
+        options: { "A": `There was fewer choices available to the policyholders to choose from the insurance products available in the market.`, "B": `The policyholders were not able to get benefitted from lower and competitive premiums offered by insurance companies.`, "C": `The insurance companies were not after the policyholders to take their policies without making any kind of customizations on the part of the insurance companies.`, "D": `Both A and B`, "E": `Both B and C` },
+        ans: "D"
+      },
+    ]
+  },
+];
+
+  const store = {
+    get(key, def){ try{ const v = JSON.parse(localStorage.getItem(key)); return v ?? def; }catch{return def} },
+    set(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+  };
+  const RESULTS_KEY = "exam.results.v10";
+  const RELEASE_KEY = "exam.release.v10";
+  const KEY_VISIBLE = "exam.answerkey.v1";
+
+  function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstChild; }
+  function fmtTime(ms){ const m=Math.floor(ms/60000).toString().padStart(2,'0'); const s=Math.floor((ms%60000)/1000).toString().padStart(2,'0'); return `${m}:${s}`}
+  function downloadCSV(rows, filename){
+    const csv = rows.map(r=>r.map(x=>String(x).replaceAll('"','""')).map(x=>`"${x}"`).join(",")).join("\n");
+    const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
+  }
+
+  const app = document.getElementById('app'); let auth = null;
+  function render(){ app.innerHTML = ""; if(!auth) return renderLogin(); if(auth.role==="admin") return renderAdmin(); if(auth.role==="student") return renderInstructions(); }
+
+  function renderLogin(){
+    const node = el(`
+      <form class="card p-24" style="max-width:520px;margin:40px auto">
+        <h2 style="margin:0 0 12px 0">Login</h2>
+        <div class="mb-8 muted">Students: username = Register No, password = SIN Number</div>
+        <div class="grid">
+          <input id="u" type="text" placeholder="Register Number" autofocus />
+          <input id="p" type="password" placeholder="SIN Number" />
+          <div id="err" class="muted" style="color:#b91c1c;display:none"></div>
+          <button class="btn block">Login</button>
+        </div>
+      </form>
+    `);
+    node.addEventListener("submit", (e)=>{
+      e.preventDefault();
+      const u = node.querySelector("#u").value.trim();
+      const p = node.querySelector("#p").value.trim();
+      if(u === ADMIN.username && p === ADMIN.password){
+        auth = { role:"admin", name:"Admin" }; return render();
+      }
+      const user = USERS.find(x=>x.reg===u);
+      const err = node.querySelector("#err");
+      if(!user){ err.textContent="Invalid register number"; err.style.display="block"; return; }
+      if(user.sin !== p){ err.textContent="Invalid SIN"; err.style.display="block"; return; }
+      auth = { role:"student", ...user }; render();
+    });
+    app.appendChild(node);
+  }
+
+  function renderAdmin(){
+    const results = store.get(RESULTS_KEY, []);
+    const released = store.get(RELEASE_KEY, false);
+    const keyVisible = store.get(KEY_VISIBLE, false);
+
+    const node = el(`
+      <div class="grid">
+        <div class="row">
+          <h2 style="margin:0">Admin Dashboard</h2>
+          <span style="margin-left:auto"></span>
+          <button id="toggleKey" class="btn ${keyVisible?'':'secondary'}">${keyVisible?'Hide Answer Key':'Show Answer Key'}</button>
+          <button id="toggle" class="btn">${released?"Hide Results":"Release Results"}</button>
+          <button id="csv" class="btn secondary">Export CSV</button>
+          <button id="logout" class="btn secondary">Logout</button>
+        </div>
+        <div class="card p-16 ${keyVisible?'key':''}">
+          <table>
+            <thead><tr><th>Reg</th><th>Name</th><th>Score</th><th>Percent</th><th>Submitted</th><th>Suspicious</th><th>Warn Count</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    `);
+    node.querySelector("#toggle").onclick = ()=>{ store.set(RELEASE_KEY, !released); render(); };
+    node.querySelector("#toggleKey").onclick = ()=>{ store.set(KEY_VISIBLE, !keyVisible); render(); };
+    node.querySelector("#csv").onclick = ()=>{
+      const rows = [["RegisterNo","Name","Score","Total","Percent","SubmittedAt","Suspicious","Warnings"]]
+        .concat(results.map(r=>[r.reg,r.name,r.score,r.total,r.percent,r.submittedAt,r.suspicious?"Yes":"No",r.warns||0]));
+      downloadCSV(rows, "results.csv");
+    };
+    node.querySelector("#logout").onclick = ()=>{ auth=null; render(); };
+
+    const tbody = node.querySelector("#rows");
+    results.forEach(r=>{
+      const tr = el(`<tr>
+        <td class="mono">${r.reg}</td>
+        <td>${r.name}</td>
+        <td>${r.score}/${r.total}</td>
+        <td>${r.percent}%</td>
+        <td>${new Date(r.submittedAt).toLocaleString()}</td>
+        <td>${r.suspicious?'<span class="badge danger">Yes</span>':'No'}</td>
+        <td>${r.warns||0}</td>
+      </tr>`);
+      tbody.appendChild(tr);
+    });
+
+    app.appendChild(node);
+  }
+
+  
+  function renderInstructions(){
+    const node = el(`
+      <div class="card p-24" style="max-width:720px;margin:40px auto">
+        <h2 style="margin:0 0 16px 0">Exam Instructions</h2>
+        <ul class="muted" style="line-height:1.6">
+          <li>You will have 50 minutes to complete the test.</li>
+          <li>There are 50 multiple-choice questions across different passages.</li>
+          <li>Do not refresh or close the window during the test.</li>
+          <li>Do not switch tabs or lose focus more than 3 times – the test will auto-submit.</li>
+          <li>Once you click "Start Exam", the timer will begin.</li>
+        </ul>
+        <div class="mt-24 center">
+          <button id="startExam" class="btn">Start Exam</button>
+        </div>
+      </div>
+    `);
+    node.querySelector("#startExam").onclick = ()=>{ renderStudent(); };
+    app.appendChild(node);
+  }
+
+  function renderStudent(){
+    const durationMs = 50*60*1000; // shorter timer for demo (10 mins)
+    const startedAt = Date.now();
+    let warns = 0; let finished = false;
+    let setIndex = 0; let qIndex = 0;
+    const answers = {};
+
+    function warn(){ if(finished) return; warns++; alert("Warning: Focus lost!"); if(warns>=3) submit(true); }
+    window.onblur = warn;
+
+    const block = e => e.preventDefault();
+    document.addEventListener("contextmenu", block);
+    document.addEventListener("copy", block);
+    document.addEventListener("paste", block);
+    document.addEventListener("keydown", e=>{ if(e.ctrlKey) e.preventDefault(); });
+
+    const node = el(`<div class="grid">
+      <div class="progress">
+        <div id="progText"></div>
+        <div class="timer" id="timer">50:00</div>
+      </div>
+      <div class="card p-16">
+        <h3 id="setTitle"></h3>
+        <div class="muted" id="passage"></div>
+      </div>
+      <div class="card p-16">
+        <div id="question" class="mb-16" style="font-weight:600"></div>
+        <div id="options"></div>
+        <div class="row mt-16">
+          <button id="prev" class="btn secondary">Prev</button>
+          <span style="flex:1"></span>
+          <button id="next" class="btn">Next</button>
+        </div>
+      </div>
+    </div>`);
+
+    function renderQA(){
+      node.querySelector("#progText").textContent = `Set ${setIndex+1}/${SETS.length} | Q${qIndex+1}/${SETS[setIndex].questions.length}`;
+      node.querySelector("#setTitle").textContent = `${SETS[setIndex].id} — Passage`;
+      node.querySelector("#passage").textContent = SETS[setIndex].passage;
+      const q = SETS[setIndex].questions[qIndex];
+      node.querySelector("#question").textContent = `Q${q.id}. ${q.q}`;
+      const optWrap = node.querySelector("#options");
+      optWrap.innerHTML = "";
+      Object.entries(q.options||{}).forEach(([key, text])=>{
+        const opt = el(`<label class="opt"><input type="radio" name="q${q.id}"> ${key}. ${text}</label>`);
+        if(answers[q.id] === key){ opt.classList.add("selected"); opt.querySelector("input").checked = true; }
+        opt.onclick = ()=>{ answers[q.id] = key; renderQA(); };
+        optWrap.appendChild(opt);
+      });
+      node.querySelector("#prev").disabled = qIndex===0;
+      node.querySelector("#next").textContent = (qIndex===SETS[setIndex].questions.length-1 && setIndex===SETS.length-1) ? "Submit" : (qIndex===SETS[setIndex].questions.length-1 ? "End Set" : "Next");
+    }
+
+    node.querySelector("#prev").onclick = ()=>{ if(qIndex>0){ qIndex--; renderQA(); } };
+    node.querySelector("#next").onclick = ()=>{
+      if(qIndex < SETS[setIndex].questions.length - 1){
+        qIndex++; renderQA();
+      } else if(setIndex < SETS.length - 1){
+        setIndex++; qIndex = 0; renderQA();
+      } else {
+        submit(false);
+      }
+    };
+
+    app.appendChild(node);
+    renderQA();
+
+    const timerEl = node.querySelector("#timer");
+    const timer = setInterval(()=>{
+      const elapsed = Date.now() - startedAt;
+      const left = durationMs - elapsed;
+      if(left <= 0){ clearInterval(timer); submit(false); }
+      else timerEl.textContent = fmtTime(left);
+    }, 1000);
+
+    function submit(suspicious){
+      if(finished) return;
+      finished = true;
+      clearInterval(timer);
+      const total = SETS.reduce((a,s)=>a+s.questions.length,0);
+      let score = 0;
+      SETS.forEach(set=>{
+        set.questions.forEach(q=>{ if(answers[q.id] === q.ans) score++; });
+      });
+      const percent = Math.round(score*100/total);
+      const results = store.get(RESULTS_KEY, []);
+      results.push({ reg: auth.reg, name: auth.name, score, total, percent,
+                     submittedAt: Date.now(), suspicious, warns });
+      store.set(RESULTS_KEY, results);
+      alert("Exam submitted! Your score will be visible once released by admin.");
+      auth = null; render();
+    }
+  }
+
+  // start app
+  render();
+  </script>
+<script>
+const users = {"732724121001": "e24bm074", "732724121002": "e24bm008", "732724121003": "e24bm023", "732724121004": "e24bm031", "732724121005": "e24bm009", "732724121006": "e24bm004", "732724121007": "e24bm040", "732724121008": "e24bm027", "732724121009": "e24bm034", "732724121010": "e24bm073", "732724121011": "e24bm021", "732724121012": "e24bm068", "732724121013": "e24bm060", "732724121014": "e24bm076", "732724121015": "e24bm017", "732724121016": "e24bm030", "732724121017": "e24bm015", "732724121018": "e24bm016", "732724121019": "e24bm050", "732724121020": "e24bm001", "732724121021": "e24bm037", "732724121022": "e24bm033", "732724121023": "e24bm005", "732724121024": "e24bm011", "732724121025": "e24bm032", "732724121026": "e24bm048", "732724121027": "e24bm070", "732724121028": "e24bm047", "732724121029": "e24bm072", "732724121030": "e24bm052", "732724121031": "e24bm049", "732724121032": "e24bm042", "732724121033": "e24bm051", "732724121034": "e24bm059", "732724121035": "e24bm041", "732724121036": "e24bm064", "732724121037": "e24bm029", "732724121038": "e24bm012", "732724121039": "e24bm058", "732724121040": "e24bm077", "732724121041": "e24bm018", "732724121042": "e24bm067", "732724121043": "e24bm071", "732724121044": "e24bm006", "732724121045": "e24bm038", "732724121046": "e24bm002", "732724121047": "e24bm013", "732724121048": "e24bm003", "732724121050": "e24bm020", "732724121051": "e24bm054", "732724121053": "e24bm026", "732724121054": "e24bm055", "732724121055": "e24bm053", "732724121056": "e24bm063", "732724121057": "e24bm028", "732724121058": "e24bm019", "732724121059": "e24bm035", "732724121060": "e24bm075", "732724121061": "e24bm039", "732724106053": "e24ec084", "732724106054": "e24ec085", "732724106055": "e24ec075"};
+users['admin'] = 'admin@143';
+
+function login() {
+  const reg = document.getElementById("username").value.trim();
+  const sin = document.getElementById("password").value.trim().toLowerCase();
+
+  if (users[reg] && users[reg] === sin) {
+    alert("Login successful for " + reg);
+    document.getElementById("loginSection").style.display = "none";
+    document.getElementById("examSection").style.display = "block";
+  } else {
+    alert("Invalid Register Number or SIN");
+  }
+}
+</script></body>
+</html>
